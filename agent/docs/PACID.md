@@ -11,7 +11,7 @@
 | Implements concepts | C-2 (SDT), C-3 (THG), C-5 (RDR), C-8 (Adversarial Curriculum), C-9 (EDT) |
 | Scope | Defensive electromagnetic resilience research |
 | Document license | CC-BY-4.0 |
-| Code license (referenced) | GPL-3.0 |
+| Code license (referenced) | Apache-2.0 |
 | Normative language | RFC 2119 (`MUST`, `MUST NOT`, `SHOULD`, `MAY`) |
 
 ---

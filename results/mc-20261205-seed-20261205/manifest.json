@@ -1,0 +1,31 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "simulation.monte_carlo",
+    "--trials",
+    "1000",
+    "--seed",
+    "20261205",
+    "--output",
+    "results/mc-20261205-seed-20261205/results.json"
+  ],
+  "created_at_utc": "2026-12-05T20:23:59.046908+00:00",
+  "environment_file": "environment.json",
+  "results_file": "results.json",
+  "results_sha256": "bf7c12122aee99adf77d38641d25a4fa71bcc588aa20671ad36bd820a9abcc26",
+  "run_id": "mc-20261205-seed-20261205",
+  "schema_version": "1.0",
+  "seed": 20261205,
+  "source_files_sha256": {
+    "simulation/digital_twin.py": "516f80a8be7323e8ce56a3d26c0e82db7c3576de9c66d630943cf5309c449bac",
+    "simulation/model.py": "f1072a32cd7732851578139beeee3141a23e269a9e94ffc986fdaa6cac4320c2",
+    "simulation/monte_carlo.py": "5a01e79698fe7c6884274b920c7bbbbb34e76720ebe83f40a114c47c07d23934",
+    "simulation/runner.py": "a28c4573117c74e10172b3940e33d0392282955209ecbf945fff592d4885c072",
+    "simulation/scenarios/baseline.py": "339f43c4f6a31102ac90fbc5fbee5d22483291743ac6cff7a8f250e1376b8cdc",
+    "simulation/strategies.py": "44c82900a30216ceb2c3b16d8a5f626bbb67ff2252c6daaeffa9acf03a7300ba"
+  },
+  "source_revision": "ba11fbbe05f154c301150878c86b8487abb8c3f3d6865356e6e752a99605033d",
+  "source_worktree_dirty": true,
+  "trials": 1000
+}

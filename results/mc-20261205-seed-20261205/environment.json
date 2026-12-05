@@ -1,0 +1,11 @@
+{
+  "architecture": "AMD64",
+  "external_runtime_dependencies": [],
+  "operating_system": "Windows",
+  "os_release": "11",
+  "python_implementation": "CPython",
+  "python_version": "3.14.7",
+  "runtime_note": "The Monte Carlo runner uses only the Python standard library.",
+  "source_revision": "ba11fbbe05f154c301150878c86b8487abb8c3f3d6865356e6e752a99605033d",
+  "source_worktree_dirty": true
+}

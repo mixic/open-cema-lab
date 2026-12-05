@@ -2,7 +2,7 @@
 
 **A reproducible simulation framework for cyber-electromagnetic effects, SDR signal processing, and FPGA-based detection.**
 
-[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.en.html)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 [![HDL: CERN-OHL-S-2.0](https://img.shields.io/badge/HDL-CERN--OHL--S--2.0-lightgrey.svg)](https://ohwr.org/cern_ohl_s_v2.txt)
 [![Docs: CC-BY-4.0](https://img.shields.io/badge/Docs-CC--BY--4.0-green.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![GNU Radio 3.10](https://img.shields.io/badge/GNU%20Radio-3.10-orange.svg)](https://www.gnuradio.org/)
@@ -18,10 +18,22 @@
 
 ## Current Status
 
-- **Working:** reproducible, standard-library Python Monte Carlo baseline with three channel-selection strategies and a simple residual-based digital-twin detector. The example report is linked below.
-- **FPGA prototype:** a four-tap signed FIR and cocotb testbench are now present under `fpga/`. The RTL's cycle-level contract is documented in the [reference report](fpga/reports/fir4_reference.md); simulator execution and target-device timing/resource measurements remain pending.
-- **Still scaffolded:** Rust reference implementation and AEGIS-CEMA runtime tiers. The agent directory contains design documentation, not a working autonomous agent. DDC and correlator RTL are not implemented.
-- **Licensing:** software is GPL-3.0, HDL is CERN-OHL-S-2.0, and documentation is CC-BY-4.0, as indicated by the badges above.
+### Implemented
+
+- Reproducible, standard-library [Monte Carlo runner](simulation/runner.py) and [CLI](simulation/monte_carlo.py), with [baseline strategies](simulation/strategies.py) and a residual-based [digital twin](simulation/digital_twin.py). The fixed-seed, 1,000-trial [run record](results/mc-20261205-seed-20261205/README.md) includes its results, manifest, and environment.
+- Four-tap signed [FIR RTL](fpga/vhdl/fir4_stream.vhd) and [cocotb testbench](fpga/tb/test_fir4_stream.py). The interface and cycle-level contract are in the [FIR reference report](fpga/reports/fir4_reference.md). The cocotb test has not yet been run because GHDL is unavailable in the current environment; no target timing or resource measurements are claimed.
+
+### Scaffolded
+
+- AEGIS-CEMA design documents, including [PACID](agent/docs/PACID.md) and the [Spectral Digital Twin concept](agent/docs/SDT.md); no agent runtime is implemented.
+- The [Rust directory](rust/) is a placeholder; no Rust reference baseline is implemented.
+
+### Planned
+
+- DDC and correlator RTL, board-specific constraints, synthesis and timing measurements.
+- Rust software baseline and executable AEGIS-CEMA reflex, deliberate, and reflect tiers.
+
+**Licensing:** software is Apache-2.0, HDL is CERN-OHL-S-2.0, and documentation is CC-BY-4.0, as indicated by the badges above.
 
 ---
 
