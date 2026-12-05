@@ -1,0 +1,90 @@
+{
+  "python_version": "3.14.7",
+  "scenario": {
+    "bits_per_frame": 128,
+    "calibration_frames": 24,
+    "channel_snr_db": [
+      12.0,
+      10.0,
+      8.0,
+      6.0
+    ],
+    "evaluation_frames": 32,
+    "interference_noise_ratio": 10.0,
+    "interference_probability": 0.25,
+    "monitor_samples": 64,
+    "twin_learning_rate": 0.02,
+    "twin_threshold_z": 3.0
+  },
+  "schema_version": "1.0",
+  "seed": 20261205,
+  "strategy_results": [
+    {
+      "ber": {
+        "ci95_normal_approximation": [
+          0.002660742209748186,
+          0.0029164062277518142
+        ],
+        "mean": 0.00278857421875,
+        "standard_error": 6.522041275602757e-05
+      },
+      "interference_free_frame_fraction": {
+        "ci95_normal_approximation": [
+          0.9345828472802089,
+          0.939979652719791
+        ],
+        "mean": 0.93728125,
+        "standard_error": 0.0013767360815260402
+      },
+      "strategy": "fixed-channel-0"
+    },
+    {
+      "ber": {
+        "ci95_normal_approximation": [
+          0.0,
+          7.2265625e-07
+        ],
+        "mean": 2.44140625e-07,
+        "standard_error": 2.44140625e-07
+      },
+      "interference_free_frame_fraction": {
+        "ci95_normal_approximation": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "standard_error": 0.0
+      },
+      "strategy": "minimum-measured-noise"
+    },
+    {
+      "ber": {
+        "ci95_normal_approximation": [
+          0.0,
+          7.2265625e-07
+        ],
+        "mean": 2.44140625e-07,
+        "standard_error": 2.44140625e-07
+      },
+      "interference_free_frame_fraction": {
+        "ci95_normal_approximation": [
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "standard_error": 0.0
+      },
+      "strategy": "digital-twin-avoidance"
+    }
+  ],
+  "trials": 1000,
+  "twin_detection": {
+    "false_negative": 0,
+    "false_positive": 516,
+    "precision": 0.9397125832457063,
+    "probability_of_detection": 1.0,
+    "probability_of_false_alarm": 0.004301541385663196,
+    "true_negative": 119441,
+    "true_positive": 8043
+  }
+}

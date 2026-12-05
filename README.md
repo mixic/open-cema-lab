@@ -165,6 +165,18 @@ flowchart LR
 
 ---
 
+## Run the Monte Carlo Baseline
+
+The first simulation compares a fixed-channel policy, reactive minimum-noise selection, and a residual-based digital-twin policy:
+
+```powershell
+python -m simulation.monte_carlo --trials 1000 --seed 20261205 --output results/monte_carlo_baseline.json
+```
+
+It uses Python's standard library and runs entirely in simulation. See the [Monte Carlo tutorial](docs/TUTORIALS/MONTE_CARLO.md) for the model assumptions, metrics, strategy extension API, and [example report](results/monte_carlo_baseline.json).
+
+---
+
 ## Responsible Use
 
 Use the simulation framework for research and education in controlled environments. Any hardware validation must use a shielded enclosure or conducted setup and comply with applicable regulations. Do not use the project to interfere with real, third-party, or public communication systems.
