@@ -16,6 +16,15 @@
 
 ---
 
+## Current Status
+
+- **Working:** reproducible, standard-library Python Monte Carlo baseline with three channel-selection strategies and a simple residual-based digital-twin detector. The example report is linked below.
+- **FPGA prototype:** a four-tap signed FIR and cocotb testbench are now present under `fpga/`. The RTL's cycle-level contract is documented in the [reference report](fpga/reports/fir4_reference.md); simulator execution and target-device timing/resource measurements remain pending.
+- **Still scaffolded:** Rust reference implementation and AEGIS-CEMA runtime tiers. The agent directory contains design documentation, not a working autonomous agent. DDC and correlator RTL are not implemented.
+- **Licensing:** software is GPL-3.0, HDL is CERN-OHL-S-2.0, and documentation is CC-BY-4.0, as indicated by the badges above.
+
+---
+
 ## Overview
 
 **Open CEMA Lab** is an open, reproducible framework for studying **Cyber-Electromagnetic Activities (CEMA)** in a controlled, simulated, and laboratory environment. It allows researchers, students, and engineers to:
@@ -174,6 +183,17 @@ python -m simulation.monte_carlo --trials 1000 --seed 20261205 --output results/
 ```
 
 It uses Python's standard library and runs entirely in simulation. See the [Monte Carlo tutorial](docs/TUTORIALS/MONTE_CARLO.md) for the model assumptions, metrics, strategy extension API, and [example report](results/monte_carlo_baseline.json).
+
+## Run the FIR testbench
+
+With GHDL installed, install the cocotb test dependency and run the bit-exact FIR tests:
+
+```powershell
+python -m pip install -r fpga/requirements-test.txt
+python fpga/tb/run.py
+```
+
+See the [FIR reference report](fpga/reports/fir4_reference.md) for the RTL contract and validation limits.
 
 ---
 

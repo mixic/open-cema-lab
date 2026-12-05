@@ -16,6 +16,17 @@ Complex ADC samples
 
 The FPGA is appropriate when sustained sample throughput, bounded reaction latency, or cycle-level determinism cannot be met by the software path under the same workload. It does not replace the scenario engine or scientific evaluation, and it does not guarantee lower latency by itself. Buffering, host transfers, clock crossings, and downstream actuation belong in the end-to-end measurement.
 
+### Current RTL prototype
+
+The first implemented hardware block is a four-tap signed streaming FIR at
+[`fpga/vhdl/fir4_stream.vhd`](../fpga/vhdl/fir4_stream.vhd), with a deterministic
+cocotb reference test at
+[`fpga/tb/test_fir4_stream.py`](../fpga/tb/test_fir4_stream.py). The interface,
+default coefficients, bit widths, and limits of the current timing evidence are
+recorded in the [FIR reference report](../fpga/reports/fir4_reference.md).
+This block is a datapath prototype, not a complete DDC: it has no NCO, mixer,
+decimator, board constraints, synthesis result, or measured clock frequency.
+
 ### DDC and rate conversion
 
 A \(P\)-bit phase accumulator advances by tuning word \(K\):
